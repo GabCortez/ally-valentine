@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ally ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Helvetica, Arial, sans-serif;
+  color: white;
+  flex-direction: column;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  border-radius: 22px;
+  padding: 32px;
+  max-width: 92%;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.text {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  animation: fadeIn 0.5s ease;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.buttons {
+  display: none;
+  margin-top: 24px;
+}
+
+button {
+  background: white;
+  color: #ff4f81;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-size: 1rem;
+  margin: 10px;
+}
+
+#playMusic {
+  background: #fff;
+  color: #ff4f81;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-size: 1rem;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="nextText()">
+  <div id="message" class="text">Hey Ally ❤️</div>
+  <div class="hint" id="hint">(tap anywhere)</div>
+
+  <div class="buttons" id="buttons">
+    <button onclick="yes(event)">Yes 💖</button>
+    <button onclick="yes(event)">Of course 💕</button>
+  </div>
+</div>
+
+<!-- Play YouTube Music Button -->
+<button id="playMusic" onclick="playYouTube()">Play Music 🎵</button>
+
+<!-- Hidden YouTube iframe -->
+<div id="youtubeContainer" style="display:none;">
+<iframe id="youtube" width="0" height="0"
+src="https://www.youtube.com/embed/ahU2Y5vKpDg?start=48&autoplay=1&rel=0"
+title="Big Girls Don't Cry Chorus"
+frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+
+<script>
+const messages = [
+  "Hey Ally ❤️",
+  "I wanted to tell you something…",
+  "Being with you has become one of my favorite parts of life",
+  "You make my days softer and my heart feel at home",
+  "So I wanted to ask you something special…",
+  "Ally, will you be my Valentine? 💘"
+];
+
+let index = 0;
+const message = document.getElementById("message");
+const buttons = document.getElementById("buttons");
+const hint = document.getElementById("hint");
+
+function nextText() {
+  if (index < messages.length - 1) {
+    index++;
+    message.textContent = messages[index];
+  } else {
+    buttons.style.display = "block";
+    hint.style.display = "none";
+  }
+}
+
+function yes(e) {
+  e.stopPropagation();
+  message.textContent = "You just made my heart so happy. I love you, Ally ❤️";
+  buttons.style.display = "none";
+}
+
+// Play YouTube function
+function playYouTube() {
+  document.getElementById("youtubeContainer").style.display = "block";
+  document.getElementById("playMusic").style.display = "none";
+}
+</script>
+
+</body>
+</html>
